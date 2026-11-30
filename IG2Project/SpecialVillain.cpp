@@ -8,6 +8,7 @@ SpecialVillain::SpecialVillain(Vector3 initPos, SceneNode* node, SceneManager* s
 	setup();
 	mNode->setScale(mNode->getScale() * 0.6);
 	_timer = new Ogre::Timer();
+	_movementType = mvtType;
 }
 
 SpecialVillain::~SpecialVillain() {

@@ -1,6 +1,5 @@
 #pragma once
 #include "IG2Object.h"
-#include "OgreTimer.h"
 #include <functional>
 
 class Bomb : public IG2Object
@@ -25,13 +24,11 @@ public:
 	void update(double dt);
 private:
 	int _idx;
-	Ogre::Timer* _timer = nullptr;
+	float _explodeTime;
+	float _minScale, _maxScale;
 	float _scaleStepDuration = SCALE_TIME;
 	float _fuseStepDuration = _explodeTime / FUSE_STEPS;
 	
-	float _explodeTime;
-	float _minScale, _maxScale;
-
 	AnimationState* _scaleAnimation = nullptr;
 	AnimationState* _fuseAnimation = nullptr;
 

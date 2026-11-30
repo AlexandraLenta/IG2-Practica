@@ -6,7 +6,7 @@ class GameInfoOverlay
 {
 public:
 	GameInfoOverlay(OgreBites::TrayManager* trayM, double width);
-
+	~GameInfoOverlay();
 	void updateGameInfo();
 
 	void setPlayer(Player* p);

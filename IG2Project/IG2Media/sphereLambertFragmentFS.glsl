@@ -12,7 +12,7 @@ in vec3 nFinal;
 out vec4 fFragColor;
 
 void main() {
-    bool frontFacing = (flipping > -1)? gl_FrontFacing : !gl_FrontFacing;
+    bool frontFacing = (flipping > -1) ? gl_FrontFacing : !gl_FrontFacing;
 
     vec3 S = normalize(-lightDir);
 
@@ -34,7 +34,7 @@ void main() {
         N = -N;
     }
 
-    float diff = max(0.0, dot(N, S));
+    float diff = max(0.0, dot(N, S)); // diffusion
 
     fFragColor = vec4(color * diff, 1.0);
 }

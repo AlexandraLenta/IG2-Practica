@@ -14,8 +14,6 @@ Bomb::Bomb(Vector3 initPos, SceneNode* node, SceneManager* sceneMng, int index, 
 
     mNode->setInitialState();
 
-    _timer = new Ogre::Timer();
-
     createScaleAnimation();
 
     createParticleSys();
@@ -92,14 +90,12 @@ void Bomb::createFuseAnimation() {
 }
 
 Bomb::~Bomb() {
-    delete _timer;
-    _timer = nullptr;
 
-    mSM->destroyAnimation(_scaleAnimName);
     mSM->destroyAnimationState(_scaleAnimName);
+    mSM->destroyAnimation(_scaleAnimName);
 
-    mSM->destroyAnimation(_fuseAnimName);
     mSM->destroyAnimationState(_fuseAnimName);
+    mSM->destroyAnimation(_fuseAnimName);
 
     _scaleAnimation = nullptr;
     _fuseAnimation = nullptr;

@@ -103,6 +103,7 @@ void IG2Project::startLabyrinth() {
     delete _introAnimation;
     _introAnimation = nullptr;
     mSM->destroyEntity(INTRO_FLOOR_NAME);
+    mSM->destroySceneNode(_introFloorNode);
     _introFloorNode = nullptr;
     Ogre::MeshManager::getSingleton().remove(INTRO_FLOOR_NAME);
 
@@ -110,9 +111,11 @@ void IG2Project::startLabyrinth() {
     mSM->destroySceneNode(_sphereNode);
     _sphereNode = nullptr;
 
+    mSM->setSkyPlane(false, Plane(), "");
     _skyPlane.normal = Ogre::Vector3::UNIT_Y;
-    mSM->setSkyPlane(true, _skyPlane, "game/sky", 100, 4, true, 0.8f, 50, 50);
-
+    _skyPlane.d = 1000; 
+    //mSM->setSkyPlane(true, _skyPlane, "game/sky", 100, 4, true, 0.8f, 50, 50);
+    mSM->setSkyDome(true, "game/sky", 2, 8, 4000, true, Quaternion(Degree(180), Vector3::UNIT_X), 16, 16, 4);
     createOverlay();
 
     createLabyrinthFloor();
@@ -189,7 +192,6 @@ void IG2Project::createEnvironment() {
     // SKY -- replaced by labyrinth
     _skyPlane.d = 2000;
     _skyPlane.normal = Ogre::Vector3::UNIT_Z;
-
     mSM->setSkyPlane(true, _skyPlane, "game/spaceSkyZoomShader", 50, 1, true, 0.8f, 50, 50);
 
     _sphereNode = mSM->getRootSceneNode()->createChildSceneNode("sphere");

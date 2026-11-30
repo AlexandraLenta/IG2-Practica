@@ -295,7 +295,7 @@ Block* Labyrinth::getBlock(Vector3 position) const {
 
 Block* Labyrinth::getBlock(Vector2 position) const {
 	auto p = getBlockRowColFromPos(position);
-
+	if (p.first < 0) return nullptr;
 	return _blocks[p.first][p.second];
 }
 
