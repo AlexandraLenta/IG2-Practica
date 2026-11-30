@@ -111,10 +111,9 @@ void IG2Project::startLabyrinth() {
     mSM->destroySceneNode(_sphereNode);
     _sphereNode = nullptr;
 
+    _introLightNode->setVisible(false);
+
     mSM->setSkyPlane(false, Plane(), "");
-    _skyPlane.normal = Ogre::Vector3::UNIT_Y;
-    _skyPlane.d = 1000; 
-    //mSM->setSkyPlane(true, _skyPlane, "game/sky", 100, 4, true, 0.8f, 50, 50);
     mSM->setSkyDome(true, "game/sky", 2, 8, 4000, true, Quaternion(Degree(180), Vector3::UNIT_X), 16, 16, 4);
     createOverlay();
 
@@ -163,9 +162,9 @@ void IG2Project::createLights() {
     light->setType(Ogre::Light::LT_DIRECTIONAL);
     light->setDiffuseColour(1.0f, 1.0f, 1.0f);
 
-    Ogre::SceneNode* lightNode = mSM->getRootSceneNode()->createChildSceneNode();
-    lightNode->attachObject(light);
-    lightNode->setDirection(Ogre::Vector3(0, -1, 0.2f));
+    _introLightNode = mSM->getRootSceneNode()->createChildSceneNode();
+    _introLightNode->attachObject(light);
+    _introLightNode->setDirection(Ogre::Vector3(0, -1, 0.2f));
 }
 
 void IG2Project::setupIntro() {

@@ -65,6 +65,8 @@ protected:
     std::string _floorMaterial;
     Ogre::Plane _skyPlane;
 
+    Ogre::SceneNode* _introLightNode = nullptr;
+
 private:
     const int LABYRINTH_DISTANCE_Y = 400;
     const std::pair<int, int> INTRO_FLOOR_SIZE = { 150, 75 };
