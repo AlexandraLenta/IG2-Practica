@@ -63,7 +63,6 @@ protected:
     Ogre::SceneNode* _introFloorNode = nullptr;
 
     std::string _floorMaterial;
-    Ogre::Plane _skyPlane;
 
     Ogre::SceneNode* _introLightNode = nullptr;
 

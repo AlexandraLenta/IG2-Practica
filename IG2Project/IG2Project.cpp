@@ -189,9 +189,10 @@ void IG2Project::createEnvironment() {
     _introFloorNode->attachObject(entFloor);
 
     // SKY -- replaced by labyrinth
-    _skyPlane.d = 2000;
-    _skyPlane.normal = Ogre::Vector3::UNIT_Z;
-    mSM->setSkyPlane(true, _skyPlane, "game/spaceSkyZoomShader", 50, 1, true, 0.8f, 50, 50);
+    Ogre::Plane plane;
+    plane.d = 2000;
+    plane.normal = Ogre::Vector3::UNIT_Z;
+    mSM->setSkyPlane(true, plane, "game/spaceSkyZoomShader", 50, 1, true, 0.8f, 50, 50);
 
     _sphereNode = mSM->getRootSceneNode()->createChildSceneNode("sphere");
     Ogre::Entity* ent = mSM->createEntity("intro_sphere", "uv_sphere.mesh");
